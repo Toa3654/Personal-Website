@@ -66,7 +66,21 @@ public class AdminController {
                 adminService.getAllUsers()
         );
     }
+    @GetMapping("/revenue")
+    public ResponseEntity<?> getTotalRevenue(
+            HttpSession session
+    ) {
 
+        if (!isAdmin(session)) {
+            return ResponseEntity
+                    .status(HttpStatus.FORBIDDEN)
+                    .body("Admin access required.");
+        }
+
+        return ResponseEntity.ok(
+                adminService.getTotalRevenue()
+        );
+    }
     @GetMapping("/bookings")
     public ResponseEntity<?> getAllBookings(
             HttpSession session

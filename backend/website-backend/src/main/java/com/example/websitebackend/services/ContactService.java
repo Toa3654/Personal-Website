@@ -1,7 +1,7 @@
 package com.example.websitebackend.services;
 
 import com.example.websitebackend.exceptions.*;
-import com.example.websitebackend.iServices.ContactRepository;
+import com.example.websitebackend.iServices.repositories.ContactRepository;
 import com.example.websitebackend.iServices.IContactServices;
 import com.example.websitebackend.models.Contact;
 import com.example.websitebackend.models.EmailDetails;

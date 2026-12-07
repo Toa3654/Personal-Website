@@ -4,9 +4,9 @@ import com.example.websitebackend.iServices.IAdminServices;
 import com.example.websitebackend.models.Booking;
 import com.example.websitebackend.models.Contact;
 import com.example.websitebackend.models.User;
-import com.example.websitebackend.iServices.BookingRepository;
-import com.example.websitebackend.iServices.ContactRepository;
-import com.example.websitebackend.iServices.UserRepository;
+import com.example.websitebackend.iServices.repositories.BookingRepository;
+import com.example.websitebackend.iServices.repositories.ContactRepository;
+import com.example.websitebackend.iServices.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -113,6 +113,20 @@ public class AdminService implements IAdminServices {
     @Override
     public long getTotalContacts() {
         return contactRepository.count();
+    }
+
+    @Override
+    public double getTotalRevenue() {
+        List<Booking> bookings = bookingRepository.findAll();
+        double revenue = 0;
+
+        for (int i = 0; i < bookings.size(); i++) {
+            if (bookings.get(i).getService() != null) {
+                revenue += bookings.get(i).getService().getPrice();
+            }
+        }
+
+        return revenue;
     }
 
     @Override

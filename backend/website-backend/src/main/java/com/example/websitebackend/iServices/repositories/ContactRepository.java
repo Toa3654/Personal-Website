@@ -1,4 +1,4 @@
-package com.example.websitebackend.iServices;
+package com.example.websitebackend.iServices.repositories;
 
 import com.example.websitebackend.models.Contact;
 import org.springframework.data.mongodb.repository.MongoRepository;

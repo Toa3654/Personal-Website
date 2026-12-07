@@ -131,7 +131,7 @@ function Booking({ user }: BookingProps) {
                                 Choose a service
                             </option>
 
-                            <option value="HUNTING_RECOVERY">
+                            <option value="RECOVERY_BOOKING">
                                 Hunting Recovery
                             </option>
 

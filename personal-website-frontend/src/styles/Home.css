@@ -1,24 +1,245 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #91a7a9;
+/* MAIN PAGE */
+
+.home-page {
+    min-height: 100vh;
+    background-color: #eef1f2;
 }
 
-.home {
-    min-height: calc(100vh - 90px);
+/* HERO SECTION */
 
+.home-hero {
+    min-height: 500px;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    background-color: #f5f0e8;
-
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-
-    background-size: 45px 45px;
+    padding: 60px 20px;
+    background-color: #222;
+    color: white;
+    text-align: center;
 }
 
-.home h1 {
-    font-size: 60px;
+.home-hero-content {
+    max-width: 900px;
+}
+
+.home-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+}
+
+.home-hero h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.home-hero p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.home-hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-button {
+    display: inline-block;
+    padding: 14px 24px;
+    background-color: #ef5b3d;
+    color: white;
+    border: 2px solid #ef5b3d;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.home-button:hover {
+    background-color: #d94c31;
+    border-color: #d94c31;
+    transform: translateY(-2px);
+}
+
+.home-outline-button {
+    display: inline-block;
+    padding: 14px 24px;
+    border: 2px solid #ef5b3d;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.home-outline-button:hover {
+    background-color: #ef5b3d;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+
+.home-services > h2,
+.home-qualifications > h2,
+.home-about > h2,
+.home-callout > h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.home-section-description {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* SERVICES SECTION */
+
+.home-services {
+    padding: 60px 20px;
+}
+
+.home-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.home-service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: 0.2s;
+}
+
+.home-service-card:hover {
+    transform: translateY(-4px);
+}
+
+.home-service-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.home-service-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.home-service-card a {
+    margin-top: auto;
+    color: #ef5b3d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.home-service-card a:hover {
+    text-decoration: underline;
+}
+
+/* QUALIFICATIONS SECTION */
+
+.home-qualifications {
+    padding: 60px 20px;
+    background-color: #2b2b2b;
+    color: white;
+}
+
+.home-qualifications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.home-qualification-card {
+    padding: 25px;
+    background-color: white;
+    color: #222;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.home-qualification-card h3 {
+    margin-bottom: 15px;
+    color: #ef5b3d;
+}
+
+.home-qualification-card p {
+    line-height: 1.7;
+}
+
+/* ABOUT SECTION */
+
+.home-about {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.home-about p {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.home-about .home-button {
+    margin-top: 10px;
+}
+
+/* BOOKING AND CONTACT SECTION */
+
+.home-callout {
+    padding: 60px 20px;
+    background-color: #222;
+    color: white;
+    text-align: center;
+}
+
+.home-callout p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+    .home-hero h1 {
+        font-size: 38px;
+    }
+
+    .home-hero h2 {
+        font-size: 22px;
+    }
+
+    .home-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-qualifications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+        min-height: 400px;
+    }
 }

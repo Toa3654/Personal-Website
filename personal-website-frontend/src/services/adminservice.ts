@@ -251,3 +251,19 @@ export async function deleteUser(
         );
     }
 }
+export async function getTotalRevenue(): Promise<number> {
+    const response = await fetch(
+        `${BASE_URL}/revenue`,
+        {
+            credentials: "include",
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Unable to get total revenue."
+        );
+    }
+
+    return response.json();
+}

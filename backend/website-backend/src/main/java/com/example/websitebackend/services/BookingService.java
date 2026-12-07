@@ -1,6 +1,6 @@
 package com.example.websitebackend.services;
 
-import com.example.websitebackend.iServices.BookingRepository;
+import com.example.websitebackend.iServices.repositories.BookingRepository;
 import com.example.websitebackend.iServices.IBookingServices;
 import com.example.websitebackend.models.Booking;
 import org.springframework.stereotype.Service;

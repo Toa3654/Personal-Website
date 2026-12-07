@@ -4,7 +4,7 @@ import com.example.websitebackend.exceptions.*;
 import com.example.websitebackend.models.User;
 import com.example.websitebackend.models.enums.Role;
 import com.example.websitebackend.iServices.IUserServices;
-import com.example.websitebackend.iServices.UserRepository;
+import com.example.websitebackend.iServices.repositories.UserRepository;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 

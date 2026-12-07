@@ -4,29 +4,14 @@ import "../styles/Home.css";
 function Home() {
     return (
         <main className="home-page">
-
-            {/* HERO SECTION
-                Introduces visitors to the website. */}
+            {/*Title Section*/ }
             <section className="home-hero">
                 <div className="home-hero-content">
                     <h1>Cannon Rivera</h1>
 
-                    <h2>Software Development & Drone Services</h2>
+                    <h2>My Personal Website</h2>
 
-                    <p>
-                        Providing practical technology solutions
-                        from the ground to the sky.
-                    </p>
-
-                    <div className="home-hero-buttons">
-                        <a href="#home-services" className="home-button">
-                            Explore Services
-                        </a>
-
-                        <Link to="/about" className="home-outline-button">
-                            About Me
-                        </Link>
-                    </div>
+                    <p>Programming Solutions & Drone Expertise</p>
                 </div>
             </section>
 
@@ -115,8 +100,7 @@ function Home() {
                         <h3>FAA Part 107 Certified</h3>
 
                         <p>
-                            Certified remote pilot with knowledge of
-                            commercial drone operations and flight safety.
+                            I am certified to fly drones commercially under FAA laws.
                         </p>
                     </div>
 
@@ -124,17 +108,17 @@ function Home() {
                         <h3>Software Development</h3>
 
                         <p>
-                            Educational background in software development,
-                            web applications, and modern technology.
+                           I have my bachelors in Software Development From
+                           Bellevue University.
                         </p>
                     </div>
 
                     <div className="home-qualification-card">
-                        <h3>Personalized Services</h3>
+                        <h3>Agricultural Pesticide Spraying</h3>
 
                         <p>
-                            Services focused on understanding your needs
-                            and finding solutions that work for you.
+                            I am certified to spray herbicide, pesticide, and fungicide
+                            on the ground and by drone with my 11F Certification
                         </p>
                     </div>
                 </div>
@@ -178,10 +162,6 @@ function Home() {
                     <Link to="/booking" className="home-button">
                         Book a Service
                     </Link>
-
-                    <a href="#contact" className="home-outline-button">
-                        Contact Me
-                    </a>
                 </div>
             </section>
 

@@ -120,6 +120,17 @@
 .payment-box > a:hover {
     text-decoration: underline;
 }
+.payment-error {
+    color: red;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.payment-success {
+    color: green;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
 
 /* MOBILE RESPONSIVENESS */
 

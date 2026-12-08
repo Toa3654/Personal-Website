@@ -1,10 +1,15 @@
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, Navigate } from "react-router-dom";
+import { createPayment } from "../services/paymentservice";
 import "../styles/Booking.css";
 import "../styles/Payment.css";
+
+
 /**
  * Payment.tsx receives booking information from Booking.tsx
  * and displays a summary before the customer completes payment.
  *
+ * Square's Web Payments SDK generates the secure card form.
  * The booking is not saved to the database until the backend
  * successfully processes and confirms the payment through Square.
  */
@@ -32,9 +37,142 @@ interface Booking {
 
 function Payment({ user }: PaymentProps) {
     const location = useLocation();
+    const [error, setError] = useState("");
+    const cardRef = useRef<SquareCard | null>(null);
+    const processingRef = useRef(false);
+
+    const [cardReady, setCardReady] = useState(false);
+    const [processing, setProcessing] = useState(false);
+    const [message, setMessage] = useState("");
 
     // Retrieves booking information passed from Booking.tsx.
     const booking = location.state?.booking as Booking | undefined;
+
+    // SQUARE PAYMENT FORM
+    // Initializes Square and attaches its secure card form
+    // to the card-container element.
+    useEffect(() => {
+        if (!user || !booking) {
+            return;
+        }
+
+        let card: SquareCard | undefined;
+        let cancelled = false;
+
+        async function initializeSquare() {
+            try {
+                if (!window.Square) {
+                    throw new Error("Square failed to load.");
+                }
+
+                const payments = window.Square.payments(
+                    import.meta.env.VITE_SQUARE_APPLICATION_ID,
+                    import.meta.env.VITE_SQUARE_LOCATION_ID
+                );
+
+                card = await payments.card();
+
+                if (cancelled) {
+                    await card.destroy();
+                    return;
+                }
+
+                await card.attach("#card-container");
+
+                if (cancelled) {
+                    return;
+                }
+
+                cardRef.current = card;
+                setCardReady(true);
+
+            } catch (err) {
+                if (!cancelled) {
+                    if (err instanceof Error) {
+                        setError(err.message);
+                    } else {
+                        setError("Unable to initialize Square.");
+                    }
+                }
+            }
+        }
+
+        initializeSquare();
+
+        // Cleans up the Square form when leaving the payment page.
+        return () => {
+            cancelled = true;
+
+            cardRef.current = null;
+            setCardReady(false);
+
+            if (card) {
+                void card.destroy();
+            }
+        };
+    }, [user, booking]);
+
+
+    // Processes the customer's payment through Square.
+    async function handlePayment() {
+        if (!cardRef.current || !booking || !user ||
+            processingRef.current || message) {
+            return;
+        }
+
+        processingRef.current = true;
+        setProcessing(true);
+        setError("");
+        setMessage("");
+
+        try {
+
+            // Temporary $50.00 Sandbox test payment.
+            const amount = 5000;
+
+            // Converts the card information into a secure payment token.
+            const result = await cardRef.current.tokenize({
+                amount: "50.00",
+                currencyCode: "USD",
+                intent: "CHARGE",
+                customerInitiated: true,
+                sellerKeyedIn: false,
+                billingContact: {
+                    email: booking.email,
+                    phone: booking.phone,
+                    countryCode: "US",
+                },
+            });
+
+            if (result.status !== "OK" || !result.token) {
+                throw new Error(
+                    result.errors?.[0]?.message ||
+                    "Card validation failed."
+                );
+            }
+
+            // Sends the payment token to the Spring Boot backend.
+            await createPayment(result.token, amount);
+
+            setMessage(
+                "Sandbox payment request accepted."
+            );
+
+        } catch (error) {
+            console.error(error);
+
+            if (error instanceof Error) {
+                setError(error.message);
+            } else {
+                setError("Payment failed.");
+            }
+
+        } finally {
+            processingRef.current = false;
+            setProcessing(false);
+        }
+    }
+
 
     // Requires the customer to be logged in before payment.
     if (!user) {
@@ -124,7 +262,8 @@ function Payment({ user }: PaymentProps) {
                 </div>
 
                 {/* PAYMENT SECTION
-                    Square payment processing will be implemented here. */}
+                    Square generates its secure card form
+                    inside the card-container element. */}
 
                 <div className="payment-details">
 
@@ -132,8 +271,31 @@ function Payment({ user }: PaymentProps) {
 
                     <div id="card-container"></div>
 
-                    <button type="button" disabled>
-                        Complete Payment
+                    <div className="payment-total">
+                        <span>Total (Sandbox Test)</span>
+                        <span>$50.00</span>
+                    </div>
+
+                    {error && (
+                        <p className="payment-error">
+                            {error}
+                        </p>
+                    )}
+
+                    {message && (
+                        <p className="payment-success">
+                            {message}
+                        </p>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={handlePayment}
+                        disabled={!cardReady || processing || !!message}
+                    >
+                        {processing
+                            ? "Processing Payment..."
+                            : "Complete Payment"}
                     </button>
 
                 </div>

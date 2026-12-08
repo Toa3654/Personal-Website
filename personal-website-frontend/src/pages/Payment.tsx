@@ -1,23 +1,14 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import DatePicker from "react-datepicker";
-
-import "react-datepicker/dist/react-datepicker.css";
+import { Link, useLocation, Navigate } from "react-router-dom";
 import "../styles/Booking.css";
-
-import { addBooking } from "../services/bookingService";
-
+import "../styles/Payment.css";
 /**
- * Booking.tsx has code I researched and found. It uses
- * react-datepicker, a npm dependency that has it's own css and class.
- * It looks nice and allows restriction on past dates so the user can 
- * only pick from dates after today. The rest of the code is a basic form
- * that onSubmit saves a booking to the backend database. Later there will
- * be a cart system that requires purchase before booking is saved.
- * 
- * If the user isn't logged in and they come to the booking page
- * They are prompted to sign up or log in before booking
+ * Payment.tsx receives booking information from Booking.tsx
+ * and displays a summary before the customer completes payment.
+ *
+ * The booking is not saved to the database until the backend
+ * successfully processes and confirms the payment through Square.
  */
+
 interface User {
     id: string;
     firstname: string;
@@ -25,68 +16,37 @@ interface User {
     phone: string;
 }
 
-interface BookingProps {
+interface PaymentProps {
     user: User | null;
 }
 
-function Payment({ user }: BookingProps) {
-    const [message, setMessage] = useState("");
-    const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+interface Booking {
+    service: string;
+    name: string;
+    date: string;
+    time: string;
+    email: string;
+    phone: string;
+    additionalinfo: string;
+}
 
-    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
+function Payment({ user }: PaymentProps) {
+    const location = useLocation();
 
-        const formData = new FormData(event.currentTarget);
+    // Retrieves booking information passed from Booking.tsx.
+    const booking = location.state?.booking as Booking | undefined;
 
-        if (!user || !selectedDate) {
-            return;
-        }
-
-        const booking = {
-            service: formData.get("service") as string,
-
-            date: selectedDate.toISOString().split("T")[0],
-
-            time: formData.get("time") as string,
-
-            name: user.firstname,
-            email: user.email,
-            phone: user.phone,
-
-            additionalinfo: formData.get("notes") as string,
-        };
-
-        try {
-            await addBooking(booking);
-
-            setMessage(
-                "Booking information saved. Continue to payment."
-            );
-
-        } catch (error) {
-            console.error(error);
-
-            if (error instanceof Error) {
-                setMessage(error.message);
-            } else {
-                setMessage(
-                    "Something went wrong while creating the booking."
-                );
-            }
-        }
-    }
-
-
+    // Requires the customer to be logged in before payment.
     if (!user) {
         return (
-            <main className="booking-page">
+            <main className="payment-page">
 
-                <section className="booking-login-box">
+                <section className="payment-box">
 
-                    <h1>Booking</h1>
+                    <h1>Payment</h1>
 
                     <p>
-                        Please log in before booking a service.
+                        Please log in before completing your payment.
                     </p>
 
                     <div className="booking-login-links">
@@ -107,103 +67,82 @@ function Payment({ user }: BookingProps) {
         );
     }
 
+    // Redirects the customer if no booking information was provided.
+    if (!booking) {
+        return <Navigate to="/booking" replace />;
+    }
 
     return (
         <main className="booking-page">
 
             <section className="booking-box">
 
-                <h1>Book a Service</h1>
+                <h1>Payment</h1>
 
-                <form onSubmit={handleSubmit}>
+                {/* BOOKING SUMMARY
+                    Displays the information submitted from Booking.tsx. */}
 
-                    <div>
-                        <label htmlFor="service">
-                            Service
-                        </label>
+                <div className="payment-summary">
 
-                        <select
-                            id="service"
-                            name="service"
-                            required
-                        >
-                            <option value="">
-                                Choose a service
-                            </option>
+                    <h2>Booking Summary</h2>
 
-                            <option value="HUNTING_RECOVERY">
-                                Hunting Recovery
-                            </option>
+                    <p>
+                        <strong>Service: </strong>
+                        {booking.service.replace(/_/g, " ")}
+                    </p>
 
-                            <option value="DRONE_LEARNING">
-                                Drone Learning
-                            </option>
+                    <p>
+                        <strong>Name: </strong>
+                        {booking.name}
+                    </p>
 
-                            <option value="REAL_ESTATE_PHOTOGRAPHY">
-                                Real Estate Photography
-                            </option>
+                    <p>
+                        <strong>Email: </strong>
+                        {booking.email}
+                    </p>
 
-                            <option value="WEBSITE_BUILDING">
-                                Website Building
-                            </option>
-                        </select>
-                    </div>
+                    <p>
+                        <strong>Phone: </strong>
+                        {booking.phone}
+                    </p>
 
+                    <p>
+                        <strong>Date: </strong>
+                        {booking.date}
+                    </p>
 
-                    <div>
-                        <label>
-                            Date
-                        </label>
+                    <p>
+                        <strong>Time: </strong>
+                        {booking.time}
+                    </p>
 
-                        <DatePicker
-                            selected={selectedDate}
-                            onChange={(date) => setSelectedDate(date)}
-                            minDate={new Date()}
-                            dateFormat="MM/dd/yyyy"
-                        />
-                    </div>
+                    <p>
+                        <strong>Additional Information: </strong>
+                        {booking.additionalinfo || "None"}
+                    </p>
 
+                </div>
 
-                    <div>
-                        <label htmlFor="time">
-                            Preferred Time
-                        </label>
+                {/* PAYMENT SECTION
+                    Square payment processing will be implemented here. */}
 
-                        <input
-                            type="time"
-                            id="time"
-                            name="time"
-                            required
-                        />
-                    </div>
+                <div className="payment-details">
 
+                    <h2>Payment Details</h2>
 
-                    <div className="booking-notes">
+                    <div id="card-container"></div>
 
-                        <label htmlFor="notes">
-                            Additional Information
-                        </label>
-
-                        <textarea
-                            id="notes"
-                            name="notes"
-                            rows={5}
-                            placeholder="Tell me anything important about the job..."
-                        />
-
-                    </div>
-
-
-                    <button type="submit">
-                        Continue to Payment
+                    <button type="button" disabled>
+                        Complete Payment
                     </button>
 
-                </form>
+                </div>
 
+                {/* RETURN TO BOOKING */}
 
-                {message && (
-                    <p>{message}</p>
-                )}
+                <Link to="/booking">
+                    Return to Booking
+                </Link>
 
             </section>
 

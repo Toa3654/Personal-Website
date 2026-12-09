@@ -20,7 +20,7 @@ public class Booking {
 
     @Id
     private String id;
-
+    private String user_id;
     private Services service;
     private String name;
     private LocalDate date;

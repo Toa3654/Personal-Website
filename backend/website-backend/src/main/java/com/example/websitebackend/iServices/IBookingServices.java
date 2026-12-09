@@ -8,7 +8,7 @@ public interface IBookingServices {
 
     Booking addBooking(Booking booking, String userid);
 
-    List<Booking> findByUserid(String user_id);
+    List<Booking> findByUserid(String userid);
 
     Booking updateBooking(Booking booking, String id);
 

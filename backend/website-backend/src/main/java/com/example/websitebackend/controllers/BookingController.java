@@ -22,8 +22,8 @@ public class BookingController {
 
 
     @PostMapping("/add")
-    public Booking addBooking(@RequestBody Booking booking) {
-        return bookingService.addBooking(booking);
+    public Booking addBooking(@RequestBody Booking booking, @RequestBody String user_id) {
+        return bookingService.addBooking(booking,user_id);
     }
 
 

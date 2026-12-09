@@ -17,7 +17,9 @@ public class BookingService implements IBookingServices {
     }
 
     @Override
-    public Booking addBooking(Booking booking) {
+    public Booking addBooking(Booking booking,String user_id)
+    {
+        booking.setUser_id(user_id);
         return bookingRepository.save(booking);
     }
 

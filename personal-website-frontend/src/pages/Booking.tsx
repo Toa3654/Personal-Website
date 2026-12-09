@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
+import type { NewBooking } from "../services/bookingService";
 
 import "react-datepicker/dist/react-datepicker.css";
 import "../styles/Booking.css";
@@ -43,7 +44,9 @@ function Booking({ user }: BookingProps) {
             return;
         }
 
-        const booking = {
+        const booking: NewBooking = {
+            userid: user.id,
+
             service: formData.get("service") as string,
 
             date: selectedDate.toISOString().split("T")[0],

@@ -2,6 +2,7 @@ package com.example.websitebackend.models;
 
 import com.example.websitebackend.models.enums.PaymentStatus;
 import com.example.websitebackend.models.enums.Services;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,15 +21,17 @@ public class Booking {
 
     @Id
     private String id;
-    private String user_id;
+    private String userid;
     private Services service;
     private String name;
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate date;
     private String time;
     private String email;
     private String phone;
     private String additionalinfo;
     private String squarePaymentId;
-    private long amountPaid;
+    private Long amountPaid;
     private PaymentStatus paymentStatus;
 }

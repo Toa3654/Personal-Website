@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, Navigate } from "react-router-dom";
 import { createPayment } from "../services/paymentservice";
 import { addBooking } from "../services/bookingService";
+import type { NewBooking } from "../services/bookingService";
 import "../styles/Booking.css";
 import "../styles/Payment.css";
 
@@ -26,16 +27,6 @@ interface PaymentProps {
     user: User | null;
 }
 
-interface Booking {
-    service: string;
-    name: string;
-    date: string;
-    time: string;
-    email: string;
-    phone: string;
-    additionalinfo: string;
-}
-
 function Payment({ user }: PaymentProps) {
     const location = useLocation();
     const [error, setError] = useState("");
@@ -49,13 +40,13 @@ function Payment({ user }: PaymentProps) {
     const [paymentSubmitted, setPaymentSubmitted] = useState(false);
 
     // Retrieves booking information passed from Booking.tsx.
-    const booking = location.state?.booking as Booking | undefined;
+    const booking = location.state?.booking as NewBooking | undefined;
 
     // SQUARE PAYMENT FORM
     // Initializes Square and attaches its secure card form
     // to the card-container element.
     useEffect(() => {
-        if (!user || !booking) {
+        if (!user || !booking || booking.userid !== user.id) {
             return;
         }
 
@@ -63,10 +54,10 @@ function Payment({ user }: PaymentProps) {
         let cancelled = false;
 
         async function initializeSquare() {
-            
+
             try {
                 setError("");
-                
+
                 if (!window.Square) {
                     throw new Error("Square failed to load.");
                 }
@@ -122,6 +113,7 @@ function Payment({ user }: PaymentProps) {
     // Processes the customer's payment through Square.
     async function handlePayment() {
         if (!cardRef.current || !booking || !user ||
+            booking.userid !== user.id ||
             processingRef.current || paymentSubmittedRef.current ||
             message) {
             return;
@@ -164,7 +156,7 @@ function Payment({ user }: PaymentProps) {
 
             await createPayment(result.token, amount);
 
-            // Saves the booking information to MongoDB.
+            // Saves the booking information and user ID to MongoDB.
             await addBooking(booking);
 
             setMessage(
@@ -223,8 +215,9 @@ function Payment({ user }: PaymentProps) {
         );
     }
 
-    // Redirects the customer if no booking information was provided.
-    if (!booking) {
+    // Redirects the customer if no booking information was provided
+    // or the booking belongs to a different user.
+    if (!booking || booking.userid !== user.id) {
         return <Navigate to="/booking" replace />;
     }
 

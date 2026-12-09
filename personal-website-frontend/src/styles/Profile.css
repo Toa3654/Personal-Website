@@ -1,73 +1,315 @@
+/* PROFILE PAGE */
+
 .profile-page {
     min-height: calc(100vh - 90px);
 
+    background-color: #eef1f2;
+
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 
-    padding: 40px 20px;
-
-    background-color: #eef1f2;
+    padding: 50px 20px;
 }
 
-.profile-box {
+
+/* PROFILE DASHBOARD */
+
+.profile-dashboard {
     width: 100%;
-    max-width: 500px;
+    max-width: 1000px;
 
     background-color: white;
 
-    padding: 40px;
+    border-radius: 8px;
 
-    border-radius: 10px;
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.12);
 
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
 }
 
-.profile-box h1 {
-    text-align: center;
 
-    font-size: 34px;
+/* TOP MENU */
+
+.profile-menu {
+    display: flex;
+
+    border-bottom: 1px solid #ccc;
+}
+
+.profile-menu > button {
+    padding: 18px 40px;
+
+    background-color: white;
+
+    border: none;
+    border-right: 1px solid #ccc;
+    border-bottom: 3px solid transparent;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.profile-menu > button:hover {
+    background-color: #f4f4f4;
+}
+
+.profile-menu > button.active {
+    background-color: #f4f4f4;
+
+    color: #ef5b3d;
+
+    border-bottom: 3px solid #ef5b3d;
+
+    font-weight: 600;
+}
+
+
+/* CHANGING CONTENT BOX */
+
+.profile-content {
+    min-height: 500px;
+
+    padding: 40px;
+}
+
+.profile-content h2 {
+    font-size: 28px;
 
     margin-bottom: 30px;
 }
 
+
+/* PROFILE INFORMATION */
+
 .profile-info {
     display: flex;
     flex-direction: column;
-
-    gap: 20px;
 }
 
-.profile-info div {
-    padding-bottom: 15px;
+
+/* INDIVIDUAL PROFILE ROW */
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px 0;
 
     border-bottom: 1px solid #ddd;
 }
 
-.profile-info div:last-child {
-    border-bottom: none;
+.profile-row > div:first-child {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
 }
 
-.profile-info h3 {
-    font-size: 16px;
+.profile-row h3 {
+    font-size: 18px;
 
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 
     color: #333;
 }
 
-.profile-info p {
+.profile-row p {
     font-size: 18px;
 
     color: #555;
 }
 
-@media (max-width: 550px) {
-    .profile-box {
-        padding: 30px 20px;
+
+/* PROFILE INPUTS */
+
+.profile-row input {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+.profile-row input:focus {
+    outline: none;
+
+    border-color: #ef5b3d;
+}
+
+
+/* NAME INPUTS */
+
+.profile-name-inputs {
+    display: flex;
+
+    gap: 15px;
+}
+
+
+/* PROFILE BUTTONS */
+
+.profile-row button {
+    padding: 10px 20px;
+
+    background-color: #ef5b3d;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.profile-row button:hover {
+    background-color: #d94c31;
+}
+
+.profile-buttons {
+    display: flex;
+
+    gap: 10px;
+}
+
+.profile-buttons button:last-child {
+    background-color: #555;
+}
+
+.profile-buttons button:last-child:hover {
+    background-color: #333;
+}
+
+
+/* PROFILE MESSAGES */
+
+.profile-message {
+    margin-top: 20px;
+
+    font-weight: 600;
+}
+
+.profile-error {
+    color: red;
+
+    margin-bottom: 20px;
+}
+
+
+/* BOOKINGS VIEW */
+
+.profile-bookings {
+    width: 100%;
+}
+
+
+/* UPCOMING AND PAST BOOKING SECTIONS */
+
+.profile-booking-section {
+    margin-bottom: 35px;
+}
+
+.profile-booking-section > h3 {
+    padding: 15px;
+
+    background-color: #f4f4f4;
+
+    border: 1px solid #ddd;
+    border-radius: 5px;
+
+    font-size: 20px;
+}
+
+.profile-booking-section > p {
+    padding: 20px 0;
+
+    color: #555;
+}
+
+
+/* INDIVIDUAL BOOKING */
+
+.profile-booking-item {
+    width: 100%;
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid #ddd;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-booking-item h3 {
+    font-size: 22px;
+
+    color: #ef5b3d;
+
+    margin-bottom: 15px;
+}
+
+.profile-booking-item p {
+    font-size: 16px;
+
+    margin: 8px 0;
+
+    line-height: 1.6;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .profile-page {
+        padding: 25px 15px;
     }
 
-    .profile-box h1 {
-        font-size: 30px;
+    .profile-content {
+        padding: 25px 20px;
+    }
+
+    .profile-menu > button {
+        flex: 1;
+
+        padding: 16px 20px;
+    }
+
+    .profile-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-row > div:first-child {
+        width: 100%;
+    }
+
+    .profile-name-inputs {
+        flex-direction: column;
+    }
+
+    .profile-row input {
+        max-width: 100%;
+    }
+
+    .profile-content h2 {
+        font-size: 26px;
+    }
+
+    .profile-booking-item h3 {
+        font-size: 20px;
     }
 }

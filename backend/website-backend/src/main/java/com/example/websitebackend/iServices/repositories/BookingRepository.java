@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface BookingRepository extends MongoRepository<Booking, String> {
 
+    List<Booking> findByUserid(String userid);
+
     List<Booking> getBookingsByEmail(String email);
 
     Booking getBookingById(String id);

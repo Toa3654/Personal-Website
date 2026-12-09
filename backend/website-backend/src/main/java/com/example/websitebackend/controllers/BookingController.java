@@ -2,7 +2,10 @@ package com.example.websitebackend.controllers;
 
 import com.example.websitebackend.models.Booking;
 import com.example.websitebackend.services.BookingService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -20,12 +23,43 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
+    @GetMapping("/mybookings")
+    public List<Booking> getMyBookings(HttpSession session) {
 
-    @PostMapping("/add")
-    public Booking addBooking(@RequestBody Booking booking, @RequestBody String user_id) {
-        return bookingService.addBooking(booking,user_id);
+        String user_id = (String) session.getAttribute("userId");
+
+        if (user_id == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please log in to view your bookings."
+            );
+        }
+
+        return bookingService.findByUserid(user_id);
     }
 
+    @PostMapping("/add")
+    public Booking addBooking(
+            @RequestBody Booking booking,
+            HttpSession session
+    ) {
+        System.out.println("Booking request received.");
+        System.out.println("Service: " + booking.getService());
+        System.out.println("Date: " + booking.getDate());
+        System.out.println("Time: " + booking.getTime());
+
+        String user_id = (String) session.getAttribute("userId");
+
+        System.out.println("User session exists: " + (user_id != null));
+
+        if (user_id == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please log in before booking."
+            );
+        }
+
+        return bookingService.addBooking(booking, user_id);
 
     @PutMapping("/update/{id}")
     public Booking updateBooking(

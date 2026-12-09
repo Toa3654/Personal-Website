@@ -17,11 +17,16 @@ public class BookingService implements IBookingServices {
     }
 
     @Override
-    public Booking addBooking(Booking booking,String user_id)
-    {
-        booking.setUser_id(user_id);
+    public Booking addBooking(Booking booking, String userid) {
+        booking.setUserid(userid);
         return bookingRepository.save(booking);
     }
+
+    @Override
+    public List<Booking> findByUserid(String userid) {
+        return bookingRepository.findByUserid(userid);
+    }
+
 
     @Override
     public Booking updateBooking(Booking booking, String id) {

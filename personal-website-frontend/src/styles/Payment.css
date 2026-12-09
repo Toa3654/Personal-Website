@@ -132,6 +132,58 @@
     margin-bottom: 15px;
 }
 
+/* MY BOOKINGS */
+
+.profile-bookings {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #ddd;
+}
+
+.profile-bookings h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.profile-bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.profile-booking-card {
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-left: 5px solid #ef5b3d;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow-wrap: anywhere;
+}
+
+.profile-booking-card h3 {
+    color: #ef5b3d;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.profile-booking-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.profile-booking-error {
+    color: red;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .profile-bookings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 700px) {

@@ -1,22 +1,21 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
 import "../styles/Booking.css";
 
-import { addBooking } from "../services/bookingService";
-
 /**
- * Booking.tsx has code I researched and found. It uses
- * react-datepicker, a npm dependency that has it's own css and class.
- * It looks nice and allows restriction on past dates so the user can 
- * only pick from dates after today. The rest of the code is a basic form
- * that onSubmit saves a booking to the backend database. Later there will
- * be a cart system that requires purchase before booking is saved.
- * 
- * If the user isn't logged in and they come to the booking page
- * They are prompted to sign up or log in before booking
+ * Booking.tsx uses react-datepicker to allow users to select
+ * available dates and restrict the selection of past dates.
+ *
+ * The form collects booking information and passes it to
+ * the payment page without saving it to the database.
+ * The booking will only be saved after payment is confirmed
+ * by the backend.
+ *
+ * If the user isn't logged in and they come to the booking page,
+ * they are prompted to sign up or log in before booking.
  */
 interface User {
     id: string;
@@ -30,10 +29,12 @@ interface BookingProps {
 }
 
 function Booking({ user }: BookingProps) {
-    const [message, setMessage] = useState("");
+    const navigate = useNavigate();
     const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
 
-    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    // Collects booking information and sends it to the payment page.
+    // No booking is saved to the database at this point.
+    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
@@ -56,24 +57,10 @@ function Booking({ user }: BookingProps) {
             additionalinfo: formData.get("notes") as string,
         };
 
-        try {
-            await addBooking(booking);
-
-            setMessage(
-                "Booking information saved. Continue to payment."
-            );
-
-        } catch (error) {
-            console.error(error);
-
-            if (error instanceof Error) {
-                setMessage(error.message);
-            } else {
-                setMessage(
-                    "Something went wrong while creating the booking."
-                );
-            }
-        }
+        // Passes booking information to Payment.tsx.
+        navigate("/payment", {
+            state: { booking },
+        });
     }
 
 
@@ -132,7 +119,7 @@ function Booking({ user }: BookingProps) {
                             </option>
 
                             <option value="RECOVERY_BOOKING">
-                                Hunting Recovery
+                                Recovery Booking
                             </option>
 
                             <option value="DRONE_LEARNING">
@@ -199,11 +186,6 @@ function Booking({ user }: BookingProps) {
                     </button>
 
                 </form>
-
-
-                {message && (
-                    <p>{message}</p>
-                )}
 
             </section>
 

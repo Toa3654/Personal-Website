@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, Navigate } from "react-router-dom";
 import { createPayment } from "../services/paymentservice";
+import { addBooking } from "../services/bookingService";
 import "../styles/Booking.css";
 import "../styles/Payment.css";
 
@@ -10,8 +11,8 @@ import "../styles/Payment.css";
  * and displays a summary before the customer completes payment.
  *
  * Square's Web Payments SDK generates the secure card form.
- * The booking is not saved to the database until the backend
- * successfully processes and confirms the payment through Square.
+ * During Sandbox testing, the booking is saved after
+ * the payment request succeeds.
  */
 
 interface User {
@@ -40,10 +41,12 @@ function Payment({ user }: PaymentProps) {
     const [error, setError] = useState("");
     const cardRef = useRef<SquareCard | null>(null);
     const processingRef = useRef(false);
+    const paymentSubmittedRef = useRef(false);
 
     const [cardReady, setCardReady] = useState(false);
     const [processing, setProcessing] = useState(false);
     const [message, setMessage] = useState("");
+    const [paymentSubmitted, setPaymentSubmitted] = useState(false);
 
     // Retrieves booking information passed from Booking.tsx.
     const booking = location.state?.booking as Booking | undefined;
@@ -60,7 +63,10 @@ function Payment({ user }: PaymentProps) {
         let cancelled = false;
 
         async function initializeSquare() {
+            
             try {
+                setError("");
+                
                 if (!window.Square) {
                     throw new Error("Square failed to load.");
                 }
@@ -116,7 +122,8 @@ function Payment({ user }: PaymentProps) {
     // Processes the customer's payment through Square.
     async function handlePayment() {
         if (!cardRef.current || !booking || !user ||
-            processingRef.current || message) {
+            processingRef.current || paymentSubmittedRef.current ||
+            message) {
             return;
         }
 
@@ -152,16 +159,27 @@ function Payment({ user }: PaymentProps) {
             }
 
             // Sends the payment token to the Spring Boot backend.
+            paymentSubmittedRef.current = true;
+            setPaymentSubmitted(true);
+
             await createPayment(result.token, amount);
 
+            // Saves the booking information to MongoDB.
+            await addBooking(booking);
+
             setMessage(
-                "Sandbox payment request accepted."
+                "Sandbox payment accepted and booking saved successfully!"
             );
 
         } catch (error) {
             console.error(error);
 
-            if (error instanceof Error) {
+            if (paymentSubmittedRef.current) {
+                setError(
+                    "Payment was submitted, but checkout could not be completed. " +
+                    "Check your payment and booking records before trying again."
+                );
+            } else if (error instanceof Error) {
                 setError(error.message);
             } else {
                 setError("Payment failed.");
@@ -291,11 +309,18 @@ function Payment({ user }: PaymentProps) {
                     <button
                         type="button"
                         onClick={handlePayment}
-                        disabled={!cardReady || processing || !!message}
+                        disabled={
+                            !cardReady ||
+                            processing ||
+                            paymentSubmitted ||
+                            !!message
+                        }
                     >
                         {processing
                             ? "Processing Payment..."
-                            : "Complete Payment"}
+                            : message
+                                ? "Booking Complete"
+                                : "Complete Payment"}
                     </button>
 
                 </div>

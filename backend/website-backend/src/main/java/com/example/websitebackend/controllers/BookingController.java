@@ -60,7 +60,7 @@ public class BookingController {
         }
 
         return bookingService.addBooking(booking, user_id);
-
+    }
     @PutMapping("/update/{id}")
     public Booking updateBooking(
             @RequestBody Booking booking,

@@ -1,0 +1,12 @@
+POST http://localhost:8080/personalwebsite/bookings/add
+Content-Type: application/json
+
+{
+  "service": "RECOVERY_BOOKING",
+  "date": "2026-12-15",
+  "time": "10:00",
+  "name": "Test User",
+  "email": "test@example.com",
+  "phone": "5551234567",
+  "additionalinfo": "Test booking"
+}

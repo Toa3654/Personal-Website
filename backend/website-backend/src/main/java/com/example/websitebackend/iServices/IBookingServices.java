@@ -6,7 +6,9 @@ import java.util.List;
 
 public interface IBookingServices {
 
-    Booking addBooking(Booking booking);
+    Booking addBooking(Booking booking, String userid);
+
+    List<Booking> findByUserid(String user_id);
 
     Booking updateBooking(Booking booking, String id);
 
